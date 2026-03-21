@@ -46,6 +46,12 @@ class PostsController < ApplicationController
     redirect_to posts_path, notice: "Post was successfully destroyed.", status: :see_other
   end
 
+  def publish
+    @post = Post.find(params[:id])
+    @post.update!(published_at: Time.current)
+    redirect_to @post, notice: "Post was successfully published.", status: :see_other
+  end
+
   private
     # Use callbacks to share common setup or constraints between actions.
     def set_post
